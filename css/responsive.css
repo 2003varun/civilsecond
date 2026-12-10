@@ -1,0 +1,429 @@
+/* ==========================================================================
+   Civil-Tech Consultants & Engineers Pvt. Ltd. — Responsive Breakpoints
+   Desktop (>=1025px) | Tablet (<=1024px) | Mobile (<=820px / <=640px)
+   ========================================================================== */
+
+/* Tablet & Small Laptop */
+@media (max-width: 1024px) {
+    :root {
+        --header-height: 90px;
+    }
+
+    .header-inner {
+        min-height: 86px;
+    }
+
+    .brand-logo {
+        height: 72px;
+    }
+
+    .header-utility-inline {
+        font-size: 0.72rem;
+        line-height: 1.35;
+        gap: 4px 8px;
+    }
+
+    .header-nav-row {
+        gap: 18px;
+    }
+
+    .section {
+        padding-block: 64px;
+    }
+
+    .utility-badges {
+        font-size: 0.72rem;
+    }
+
+    .nav-list {
+        gap: 18px;
+    }
+
+    .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 34px;
+    }
+
+    .hero-section {
+        padding-block: 52px 74px;
+    }
+
+    .hero-title {
+        max-width: 100%;
+    }
+
+    .hero-credentials {
+        max-width: 680px;
+    }
+
+    .about-grid,
+    .why-layout,
+    .lab-grid {
+        grid-template-columns: 1fr;
+        gap: 34px;
+    }
+
+    .contact-panel-shell {
+        grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+        gap: 28px;
+        padding: 28px;
+    }
+
+    .service-card {
+        flex: 0 1 calc((100% - 22px) / 2);
+    }
+
+    .lab-gallery,
+    .gallery-photo-grid,
+    .sector-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .numbers-grid,
+    .sectors-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .footer-grid {
+        grid-template-columns: minmax(260px, 0.85fr) minmax(0, 1.15fr);
+        gap: 28px;
+    }
+
+    .footer-address-cards {
+        gap: 14px;
+    }
+
+    .footer-address-card {
+        padding: 18px;
+    }
+}
+
+@media (max-width: 900px) {
+    .contact-panel-shell {
+        grid-template-columns: 1fr;
+        align-items: stretch;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 940px) {
+    .header-inner {
+        gap: 14px;
+    }
+
+    .brand-logo {
+        height: 60px;
+    }
+
+    .utility-badges {
+        font-size: 0.69rem;
+    }
+
+    .header-nav-row {
+        gap: 14px;
+    }
+
+    .nav-list {
+        gap: 14px;
+    }
+
+    .nav-link {
+        font-size: 0.85rem;
+        white-space: nowrap;
+    }
+
+    .header-cta {
+        padding: 9px 16px;
+        font-size: 0.85rem;
+        white-space: nowrap;
+    }
+}
+
+/* Mobile Navigation & Stacked Layouts */
+@media (max-width: 820px) {
+    :root {
+        --header-height: 72px;
+    }
+
+    .header-inner {
+        min-height: 0;
+        height: auto;
+        padding-block: 0;
+        flex-wrap: wrap;
+        gap: 0;
+    }
+
+    .header-right {
+        display: contents;
+    }
+
+    .header-utility-inline {
+        order: -1;
+        flex: 0 0 100%;
+        width: 100%;
+        justify-content: center;
+        text-align: center;
+        padding-block: 5px;
+        font-size: 0.72rem;
+        line-height: 1.3;
+        border-bottom: 1px solid var(--hdfc-border);
+    }
+
+    .utility-badges {
+        justify-content: center;
+    }
+
+    .brand-link {
+        order: 1;
+        padding-block: 7px;
+    }
+
+    .header-nav-row {
+        order: 2;
+        width: auto;
+        margin-left: auto;
+        padding-block: 7px;
+    }
+
+    .brand-logo {
+        height: 60px;
+    }
+
+    .nav-toggle {
+        display: inline-flex;
+    }
+
+    .header-cta {
+        display: none;
+    }
+
+    .primary-nav {
+        position: fixed;
+        top: var(--header-height);
+        left: 0;
+        right: 0;
+        bottom: 0;
+        margin-left: 0;
+        z-index: 999;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+        padding: 24px;
+        background-color: var(--surface-white);
+        border-top: 1px solid var(--hdfc-border);
+        overflow-y: auto;
+        transform: translateX(100%);
+        visibility: hidden;
+        transition: transform var(--transition-base), visibility var(--transition-base);
+    }
+
+    .primary-nav.is-open {
+        transform: translateX(0);
+        visibility: visible;
+    }
+
+    .nav-list {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+    }
+
+    .nav-link {
+        display: block;
+        padding: 14px 4px;
+        font-size: 1rem;
+        white-space: normal;
+        border-bottom: 1px solid var(--hdfc-border);
+    }
+
+    .nav-link::after {
+        display: none;
+    }
+
+    .nav-mobile-cta {
+        display: block;
+        margin-top: 24px;
+    }
+}
+
+/* Mobile Phones */
+@media (max-width: 640px) {
+    .container {
+        padding-inline: 18px;
+    }
+
+    .section {
+        padding-block: 52px;
+    }
+
+    .section-title {
+        font-size: clamp(1.45rem, 5.2vw, 1.75rem);
+    }
+
+    .header-utility-inline {
+        font-size: 0.68rem;
+        padding-block: 4px;
+    }
+
+    .brand-link,
+    .header-nav-row {
+        padding-block: 6px;
+    }
+
+    .brand-logo {
+        height: 54px;
+    }
+
+    .hero-section {
+        min-height: auto;
+        padding-block: 24px 90px;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero-actions .btn {
+        width: 100%;
+    }
+
+    .about-caption-bar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+    }
+
+    .vision-mission-grid,
+    .strengths-grid,
+    .numbers-grid,
+    .lab-gallery,
+    .gallery-photo-grid,
+    .sector-gallery,
+    .sectors-grid,
+    .footer-grid,
+    .footer-address-cards,
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .lightbox-dialog {
+        padding: 14px;
+    }
+
+    .lightbox-stage {
+        gap: 8px;
+    }
+
+    .lightbox-nav {
+        width: 36px;
+        height: 36px;
+    }
+
+    .service-card {
+        flex: 0 1 100%;
+        min-width: 0;
+        min-height: auto;
+    }
+
+    .cta-section {
+        padding-block: 60px;
+    }
+
+    .cta-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .cta-actions .btn {
+        width: 100%;
+    }
+
+    .footer-grid {
+        padding-block: 28px 22px;
+    }
+
+    .footer-bottom-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding-right: 54px;
+    }
+
+    .contact-showcase-section.section {
+        padding-block: 20px 48px;
+    }
+
+    .contact-panel-shell {
+        padding: 22px 16px;
+        border-radius: 18px;
+        gap: 24px;
+    }
+
+    .contact-direct-value {
+        font-size: 0.84rem;
+    }
+
+    .modal-dialog,
+    .contact-form-card {
+        padding: 22px 18px;
+        border-radius: 14px;
+    }
+
+    .modal-actions {
+        flex-direction: column;
+    }
+
+    .modal-actions .btn {
+        width: 100%;
+    }
+
+    .back-to-top {
+        right: 16px;
+        bottom: 16px;
+    }
+}
+
+@media (max-width: 400px) {
+    .container {
+        padding-inline: 14px;
+    }
+
+    .brand-logo {
+        height: 46px;
+    }
+
+    .contact-panel-shell {
+        padding: 18px 12px;
+        border-radius: 14px;
+    }
+
+    .contact-form-card {
+        padding: 18px 14px;
+    }
+
+    .footer-address-card {
+        padding: 16px 14px;
+    }
+
+    .footer-address,
+    .footer-contact-details {
+        font-size: 0.82rem;
+    }
+
+    .associations-tags {
+        gap: 8px;
+    }
+
+    .associations-tags span {
+        font-size: 0.74rem;
+        padding: 5px 11px;
+    }
+
+    .credential-item {
+        flex-direction: column;
+        gap: 8px;
+    }
+}

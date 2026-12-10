@@ -1,0 +1,1970 @@
+/* ==========================================================================
+   Civil-Tech Consultants & Engineers Pvt. Ltd.
+   "CALIBRATED PRECISION" — Light Cream & Warm Orange Engineering Exhibition
+   Pure CSS3 Gallery Stylesheet (Zero JS Gallery Dependencies)
+   Palette: Ivory (#FFF9F2), Cream (#FFF4E8), Peach (#FFE5D0),
+            Light Orange (#F5B477), Warm Orange (#E87524),
+            Corporate Blue (#004C8F), Deep Blue (#002952), White (#FFFFFF)
+   ========================================================================== */
+
+#main-content.gallery-page-main,
+.ex-lightbox {
+    --ex-ivory: #FFF9F2;
+    --ex-cream: #FFF4E8;
+    --ex-peach: #FFE5D0;
+    --ex-orange-light: #F5B477;
+    --ex-orange: #E87524;
+    --ex-orange-deep: #C95E14;
+    --ex-blue: #004C8F;
+    --ex-navy: #002952;
+    --ex-white: #FFFFFF;
+    --ex-ink: #1F2937;
+    --ex-muted: #4B5563;
+    --ex-hairline: #EED5BE;
+    --ex-hairline-strong: #F5B477;
+    --ex-glass-light: rgba(255, 249, 242, 0.9);
+    --ex-glass-white: rgba(255, 255, 255, 0.94);
+    --ex-shadow-sm: 0 8px 24px rgba(0, 41, 82, 0.06);
+    --ex-shadow-md: 0 16px 38px rgba(0, 41, 82, 0.11);
+    --ex-shadow-warm: 0 18px 42px rgba(232, 117, 36, 0.14);
+    --ex-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#main-content.gallery-page-main {
+    position: relative;
+    background-color: var(--ex-ivory);
+    color: var(--ex-ink);
+    overflow-x: clip;
+}
+
+#main-content.gallery-page-main .container {
+    width: 100%;
+    max-width: var(--container-max, 1600px);
+    margin-inline: auto;
+    padding-inline: clamp(20px, 3vw, 48px);
+}
+
+#main-content.gallery-page-main :focus-visible,
+.ex-lightbox :focus-visible {
+    outline: 2px solid var(--ex-orange);
+    outline-offset: 3px;
+}
+
+/* ==========================================================================
+   1. EXHIBITION OPENING — LIGHT CINEMA STAGE + CREAM GLASS HUD DOCK
+   ========================================================================== */
+.ex-hero {
+    position: relative;
+    min-height: clamp(540px, calc(100svh - var(--header-height, 104px)), 840px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-block: clamp(44px, 5vw, 72px) 0;
+    background-color: var(--ex-cream);
+    color: var(--ex-navy);
+    overflow: hidden;
+    border-bottom: 1px solid var(--ex-hairline-strong);
+}
+
+.ex-hero-backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.ex-hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 48%;
+    transform-origin: center center;
+    animation: ex-ken-burns 28s ease-in-out infinite alternate;
+    will-change: transform;
+    opacity: 1;
+}
+
+.ex-hero-vignette {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(
+            180deg,
+            rgba(255, 255, 255, 0.28) 0%,
+            rgba(255, 249, 242, 0.08) 46%,
+            rgba(255, 244, 232, 0.56) 100%
+        ),
+        linear-gradient(
+            96deg,
+            rgba(255, 249, 242, 0.9) 0%,
+            rgba(255, 244, 232, 0.72) 42%,
+            rgba(255, 255, 255, 0.22) 74%,
+            rgba(255, 249, 242, 0.12) 100%
+        );
+}
+
+.ex-hero-blueprint {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background-image:
+        linear-gradient(to right, rgba(0, 76, 143, 0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(232, 117, 36, 0.06) 1px, transparent 1px);
+    background-size: 112px 112px;
+    mask-image: radial-gradient(circle at 55% 45%, #000 10%, transparent 82%);
+}
+
+/* Corner HUD Viewfinder Brackets */
+.ex-hero-frame {
+    position: absolute;
+    inset: clamp(16px, 2vw, 28px);
+    z-index: 1;
+    pointer-events: none;
+    border: 1px solid rgba(232, 117, 36, 0.22);
+}
+
+.ex-hero-frame::before,
+.ex-hero-frame::after {
+    content: "";
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    border-color: var(--ex-orange);
+    border-style: solid;
+}
+
+.ex-hero-frame::before {
+    top: -1px;
+    left: -1px;
+    border-width: 2px 0 0 2px;
+}
+
+.ex-hero-frame::after {
+    top: -1px;
+    right: -1px;
+    border-width: 2px 2px 0 0;
+}
+
+.ex-hero-stage {
+    position: relative;
+    z-index: 2;
+    margin-block: auto;
+    padding-bottom: clamp(28px, 3vw, 48px);
+}
+
+.ex-hero-top-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 22px;
+    margin-bottom: 22px;
+    animation: ex-rise-in 0.85s var(--ex-ease) both;
+}
+
+.ex-hud-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 14px;
+    background: var(--ex-white);
+    border: 1px solid var(--ex-orange-light);
+    box-shadow: var(--ex-shadow-sm);
+    font-family: var(--font-heading);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ex-navy);
+}
+
+.ex-hud-tag::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    background-color: var(--ex-orange);
+    box-shadow: 0 0 8px rgba(232, 117, 36, 0.45);
+}
+
+.ex-hud-coords {
+    font-family: var(--font-heading);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ex-blue);
+}
+
+.ex-hero-title {
+    max-width: 14ch;
+    font-family: var(--font-heading);
+    font-size: clamp(2.55rem, 5.4vw, 5.1rem);
+    font-weight: 800;
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    color: var(--ex-navy);
+    animation: ex-rise-in 0.95s var(--ex-ease) 0.1s both;
+}
+
+.ex-hero-title-accent {
+    display: block;
+    color: var(--ex-blue);
+    position: relative;
+}
+
+.ex-hero-title-accent::after {
+    content: "";
+    display: block;
+    width: clamp(96px, 14vw, 180px);
+    height: 4px;
+    margin-top: 18px;
+    background: linear-gradient(90deg, var(--ex-orange) 0%, var(--ex-blue) 100%);
+    transform-origin: left center;
+    animation: ex-laser-sweep 0.9s var(--ex-ease) 0.4s both;
+}
+
+.ex-hero-bottom-row {
+    margin-top: 24px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 24px 48px;
+    animation: ex-rise-in 0.95s var(--ex-ease) 0.22s both;
+}
+
+.ex-hero-subtitle {
+    max-width: 58ch;
+    font-size: clamp(1rem, 1.15vw, 1.14rem);
+    line-height: 1.72;
+    color: var(--ex-ink);
+}
+
+.ex-hero-scroll-cue {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 20px;
+    border: 1px solid var(--ex-orange);
+    background: var(--ex-white);
+    box-shadow: var(--ex-shadow-sm);
+    color: var(--ex-navy);
+    text-decoration: none;
+    font-family: var(--font-heading);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    transition: border-color 0.28s var(--ex-ease), background-color 0.28s var(--ex-ease), color 0.28s var(--ex-ease), transform 0.28s var(--ex-ease);
+}
+
+.ex-hero-scroll-cue:hover,
+.ex-hero-scroll-cue:focus-visible {
+    border-color: var(--ex-orange-deep);
+    background-color: var(--ex-orange);
+    color: var(--ex-white);
+    transform: translateY(-2px);
+}
+
+.ex-scroll-pulse {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--ex-orange);
+    animation: ex-pulse-dot 2s ease-in-out infinite;
+}
+
+.ex-hero-scroll-cue:hover .ex-scroll-pulse,
+.ex-hero-scroll-cue:focus-visible .ex-scroll-pulse {
+    background-color: var(--ex-white);
+}
+
+/* Bottom Frosted Cream Exhibition Dock */
+.ex-dock {
+    position: relative;
+    z-index: 3;
+    border-top: 1px solid var(--ex-hairline-strong);
+    background: rgba(255, 249, 242, 0.9);
+    backdrop-filter: blur(14px);
+    animation: ex-rise-in 0.9s var(--ex-ease) 0.34s both;
+}
+
+.ex-dock-inner {
+    display: flex;
+    align-items: stretch;
+    overflow-x: auto;
+    scrollbar-width: thin;
+}
+
+.ex-dock-link {
+    position: relative;
+    flex: 1 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 15px 18px;
+    border-right: 1px solid var(--ex-hairline);
+    color: var(--ex-navy);
+    text-decoration: none;
+    font-family: var(--font-heading);
+    font-size: 0.82rem;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: color 0.25s var(--ex-ease), background-color 0.25s var(--ex-ease);
+}
+
+.ex-dock-link:last-child {
+    border-right: 0;
+}
+
+.ex-dock-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--ex-orange), var(--ex-blue));
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.28s var(--ex-ease);
+}
+
+.ex-dock-link:hover,
+.ex-dock-link:focus-visible {
+    color: var(--ex-blue);
+    background-color: var(--ex-peach);
+}
+
+.ex-dock-link:hover::after,
+.ex-dock-link:focus-visible::after {
+    transform: scaleX(1);
+}
+
+.ex-dock-num {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: var(--ex-orange);
+}
+
+/* ==========================================================================
+   2. LIGHT EXHIBITION SECTION SURFACES & TYPOGRAPHY
+   ========================================================================== */
+.ex-act {
+    position: relative;
+    padding-block: clamp(64px, 6.2vw, 108px);
+    scroll-margin-top: var(--header-height, 104px);
+}
+
+/* Alternating Warm Light Surfaces for Clear Visual Contrast */
+.ex-act-ivory {
+    background-color: var(--ex-ivory);
+    color: var(--ex-ink);
+}
+
+.ex-act-cream {
+    background-color: var(--ex-cream);
+    color: var(--ex-ink);
+    border-top: 1px solid var(--ex-hairline);
+    border-bottom: 1px solid var(--ex-hairline);
+}
+
+.ex-act-peach {
+    background: linear-gradient(180deg, var(--ex-peach) 0%, var(--ex-cream) 100%);
+    color: var(--ex-ink);
+    border-top: 1px solid var(--ex-hairline-strong);
+    border-bottom: 1px solid var(--ex-hairline-strong);
+}
+
+.ex-act-white {
+    background-color: var(--ex-white);
+    color: var(--ex-ink);
+    border-top: 1px solid var(--ex-hairline);
+    border-bottom: 1px solid var(--ex-hairline);
+}
+
+.ex-act-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-heading);
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ex-blue);
+}
+
+.ex-act-kicker-code {
+    padding: 3px 9px;
+    border: 1px solid var(--ex-orange-light);
+    background: var(--ex-white);
+    color: var(--ex-orange-deep);
+}
+
+.ex-act-numeral {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: clamp(3.4rem, 5.4vw, 5.1rem);
+    font-weight: 800;
+    line-height: 0.92;
+    letter-spacing: -0.04em;
+    color: transparent;
+    -webkit-text-stroke: 1.4px rgba(232, 117, 36, 0.42);
+    margin-bottom: 10px;
+}
+
+.ex-act-title {
+    margin-top: 12px;
+    font-family: var(--font-heading);
+    font-size: clamp(1.95rem, 3vw, 2.85rem);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+    color: var(--ex-navy);
+}
+
+.ex-act-title::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 3px;
+    margin-top: 14px;
+    background: linear-gradient(90deg, var(--ex-orange), var(--ex-blue));
+}
+
+.ex-act-intro {
+    margin-top: 16px;
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--ex-muted);
+}
+
+.ex-act-header-flex {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px 36px;
+    margin-bottom: clamp(32px, 3.6vw, 50px);
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--ex-hairline-strong);
+}
+
+.ex-act-header-copy {
+    max-width: 700px;
+}
+
+.ex-act-telemetry {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 16px;
+    border: 1px solid var(--ex-orange-light);
+    background: var(--ex-white);
+    box-shadow: var(--ex-shadow-sm);
+    font-family: var(--font-heading);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--ex-navy);
+    white-space: nowrap;
+}
+
+.ex-act-telemetry::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    background-color: var(--ex-orange);
+}
+
+/* Scroll-Driven Progressive Reveals (Graceful visible fallback) */
+@supports (animation-timeline: view()) {
+    .ex-reveal {
+        animation: ex-scroll-reveal linear both;
+        animation-timeline: view();
+        animation-range: entry 4% cover 28%;
+    }
+
+    .ex-clip-reveal {
+        animation: ex-clip-reveal linear both;
+        animation-timeline: view();
+        animation-range: entry 6% cover 32%;
+    }
+
+    .ex-parallax-img {
+        animation: ex-subtle-parallax linear both;
+        animation-timeline: view();
+        animation-range: entry 0% exit 100%;
+    }
+}
+
+/* ==========================================================================
+   3. SHARED EXHIBITION PLATE (Bright Framing + Light Glass Captions)
+   ========================================================================== */
+.ex-plate {
+    position: relative;
+    margin: 0;
+    background-color: var(--ex-white);
+    border: 1px solid var(--ex-hairline-strong);
+    box-shadow: var(--ex-shadow-sm);
+    overflow: hidden;
+    scroll-margin-top: calc(var(--header-height, 104px) + 24px);
+    transition: border-color 0.35s var(--ex-ease), transform 0.42s var(--ex-ease), box-shadow 0.42s var(--ex-ease);
+}
+
+.ex-plate-link {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    text-decoration: none;
+    color: inherit;
+}
+
+.ex-plate-media {
+    position: absolute;
+    inset: 0;
+    display: block;
+    overflow: hidden;
+    background-color: var(--ex-cream);
+}
+
+.ex-plate-media img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform 0.78s var(--ex-ease);
+}
+
+/* Light, subtle bottom scrim only — never darkens the subject */
+.ex-plate-shade {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+        180deg,
+        transparent 58%,
+        rgba(0, 41, 82, 0.28) 100%
+    );
+    pointer-events: none;
+    transition: opacity 0.35s var(--ex-ease);
+}
+
+/* Corner Viewfinder Brackets */
+.ex-plate-reticle {
+    position: absolute;
+    inset: 12px;
+    z-index: 2;
+    pointer-events: none;
+    opacity: 0.65;
+    transition: opacity 0.35s var(--ex-ease), inset 0.35s var(--ex-ease);
+}
+
+.ex-plate-reticle::before,
+.ex-plate-reticle::after {
+    content: "";
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-color: var(--ex-white);
+    border-style: solid;
+    filter: drop-shadow(0 1px 3px rgba(0, 41, 82, 0.35));
+    transition: border-color 0.35s var(--ex-ease);
+}
+
+.ex-plate-reticle::before {
+    top: 0;
+    left: 0;
+    border-width: 2px 0 0 2px;
+}
+
+.ex-plate-reticle::after {
+    top: 0;
+    right: 0;
+    border-width: 2px 2px 0 0;
+}
+
+.ex-plate-index {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 3;
+    padding: 3px 8px;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid var(--ex-orange-light);
+    box-shadow: 0 3px 10px rgba(0, 41, 82, 0.12);
+    font-family: var(--font-heading);
+    font-size: 10.5px;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ex-navy);
+}
+
+.ex-plate-expand {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    background: var(--ex-orange);
+    color: var(--ex-white);
+    box-shadow: 0 6px 16px rgba(232, 117, 36, 0.32);
+    font-family: var(--font-heading);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0;
+    transform: translateY(-6px);
+    transition: opacity 0.32s var(--ex-ease), transform 0.32s var(--ex-ease);
+}
+
+.ex-plate-caption {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    z-index: 3;
+    width: fit-content;
+    max-width: calc(100% - 24px);
+    padding: 7px 12px;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid var(--ex-hairline-strong);
+    border-left: 3px solid var(--ex-orange);
+    box-shadow: 0 8px 20px rgba(0, 41, 82, 0.14);
+    backdrop-filter: blur(8px);
+    transition: transform 0.36s var(--ex-ease), background-color 0.36s var(--ex-ease), border-color 0.36s var(--ex-ease);
+}
+
+.ex-plate-title {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: clamp(15px, 1.05vw, 16px);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--ex-navy);
+}
+
+.ex-plate-subtitle {
+    display: block;
+    margin-top: 2px;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--ex-muted);
+}
+
+/* Plate Hover & Focus States */
+.ex-plate:hover,
+.ex-plate:focus-within {
+    border-color: var(--ex-orange);
+    transform: translateY(-4px);
+    box-shadow: var(--ex-shadow-warm);
+}
+
+.ex-plate:hover .ex-plate-media img,
+.ex-plate:focus-within .ex-plate-media img {
+    transform: scale(1.05);
+}
+
+.ex-plate:hover .ex-plate-reticle,
+.ex-plate:focus-within .ex-plate-reticle {
+    opacity: 1;
+    inset: 16px;
+}
+
+.ex-plate:hover .ex-plate-reticle::before,
+.ex-plate:hover .ex-plate-reticle::after,
+.ex-plate:focus-within .ex-plate-reticle::before,
+.ex-plate:focus-within .ex-plate-reticle::after {
+    border-color: var(--ex-orange);
+}
+
+.ex-plate:hover .ex-plate-expand,
+.ex-plate:focus-within .ex-plate-expand {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.ex-plate:hover .ex-plate-caption,
+.ex-plate:focus-within .ex-plate-caption {
+    background: var(--ex-white);
+    border-color: var(--ex-orange);
+    transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   4. ACT I — MOBILE LAB (Sticky Split-Screen + Asymmetric Filmstrip)
+   ========================================================================== */
+.ex-split-layout {
+    display: grid;
+    grid-template-columns: minmax(280px, 0.36fr) minmax(0, 0.64fr);
+    gap: clamp(32px, 4vw, 68px);
+    align-items: start;
+}
+
+.ex-split-sticky {
+    position: sticky;
+    top: calc(var(--header-height, 104px) + 28px);
+    padding: clamp(26px, 2.8vw, 38px);
+    background: linear-gradient(155deg, var(--ex-cream) 0%, var(--ex-peach) 100%);
+    border: 1px solid var(--ex-orange-light);
+    border-top: 4px solid var(--ex-orange);
+    box-shadow: var(--ex-shadow-warm);
+    overflow: hidden;
+}
+
+.ex-story-panel::after {
+    content: "";
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    width: 18px;
+    height: 18px;
+    border-right: 2px solid rgba(232, 117, 36, 0.45);
+    border-bottom: 2px solid rgba(232, 117, 36, 0.45);
+    pointer-events: none;
+}
+
+.ex-story-ornament {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+    animation: ex-rise-in 0.7s var(--ex-ease) both;
+}
+
+.ex-story-diamond {
+    width: 9px;
+    height: 9px;
+    background-color: var(--ex-orange);
+    transform: rotate(45deg);
+    flex-shrink: 0;
+}
+
+.ex-story-line {
+    flex: 1 1 auto;
+    height: 1px;
+    background: linear-gradient(90deg, var(--ex-orange) 0%, rgba(0, 76, 143, 0.28) 100%);
+}
+
+.ex-story-code {
+    font-family: var(--font-heading);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    color: var(--ex-blue);
+}
+
+.ex-story-eyebrow {
+    font-family: var(--font-heading);
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ex-orange-deep);
+    animation: ex-rise-in 0.78s var(--ex-ease) 0.08s both;
+}
+
+.ex-story-title {
+    margin-top: 12px;
+    font-family: var(--font-heading);
+    font-size: clamp(1.95rem, 2.75vw, 2.75rem);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.028em;
+    color: var(--ex-navy);
+    animation: ex-rise-in 0.85s var(--ex-ease) 0.16s both;
+}
+
+.ex-story-title span {
+    display: block;
+    color: var(--ex-blue);
+}
+
+.ex-story-divider {
+    margin-top: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.ex-story-divider-bar {
+    width: 72px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--ex-orange), var(--ex-blue));
+    transform-origin: left center;
+    animation: ex-laser-sweep 0.85s var(--ex-ease) 0.3s both;
+}
+
+.ex-story-divider-dot {
+    width: 6px;
+    height: 6px;
+    background-color: var(--ex-orange);
+    transform: rotate(45deg);
+}
+
+.ex-story-lead {
+    margin-top: 18px;
+    font-size: clamp(0.96rem, 1.02vw, 1.04rem);
+    line-height: 1.72;
+    color: var(--ex-ink);
+    animation: ex-rise-in 0.9s var(--ex-ease) 0.24s both;
+}
+
+.ex-story-highlights {
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(232, 117, 36, 0.28);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    animation: ex-rise-in 0.95s var(--ex-ease) 0.32s both;
+}
+
+.ex-story-highlight {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 9px 12px;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(245, 180, 119, 0.55);
+    border-left: 3px solid var(--ex-orange);
+    transition: transform 0.28s var(--ex-ease), background-color 0.28s var(--ex-ease), border-color 0.28s var(--ex-ease);
+}
+
+.ex-story-highlight:hover {
+    transform: translateX(4px);
+    background: var(--ex-white);
+    border-color: var(--ex-blue);
+    border-left-color: var(--ex-orange);
+}
+
+.ex-story-gem {
+    width: 7px;
+    height: 7px;
+    background-color: var(--ex-orange);
+    transform: rotate(45deg);
+    flex-shrink: 0;
+}
+
+.ex-story-highlight-text {
+    font-family: var(--font-heading);
+    font-size: 0.88rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--ex-navy);
+}
+
+.ex-story-discover {
+    margin-top: 26px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(0, 76, 143, 0.18);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    animation: ex-rise-in 1s var(--ex-ease) 0.4s both;
+}
+
+.ex-story-discover-rule {
+    width: 24px;
+    height: 2px;
+    background-color: var(--ex-orange);
+    flex-shrink: 0;
+}
+
+.ex-story-discover-label {
+    font-family: var(--font-heading);
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ex-blue);
+}
+
+.ex-story-discover-arrow {
+    margin-left: auto;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--ex-orange);
+    animation: ex-nudge-right 2.2s ease-in-out infinite;
+}
+
+.ex-filmstrip {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(18px, 2vw, 28px);
+}
+
+.ex-filmstrip-hero {
+    height: clamp(360px, 34vw, 500px);
+}
+
+.ex-filmstrip-hero .ex-plate-title {
+    font-size: clamp(20px, 1.6vw, 23px);
+    line-height: 1.2;
+}
+
+.ex-diptych {
+    display: grid;
+    gap: clamp(16px, 1.6vw, 24px);
+}
+
+.ex-diptych-wide-left {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+}
+
+.ex-diptych-wide-right {
+    grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+}
+
+.ex-diptych .ex-plate {
+    height: clamp(270px, 24vw, 350px);
+}
+
+/* Preserved focal points — Mobile Lab */
+.ex-pos-m1 img { object-position: center 40%; }
+.ex-pos-m2 img { object-position: center 50%; }
+.ex-pos-m3 img { object-position: center 52%; }
+.ex-pos-m4 img { object-position: center 42%; }
+.ex-pos-m5 img { object-position: center 42%; }
+.ex-pos-m6 img { object-position: center 40%; }
+.ex-pos-m7 img { object-position: center 48%; }
+.ex-pos-m8 img { object-position: center 64%; }
+.ex-pos-m9 img { object-position: center 26%; }
+
+/* ==========================================================================
+   5. ACT II — MATERIAL TESTING (Clean Featured Spotlight + Staggered Plates)
+   ========================================================================== */
+.ex-metrology-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+    gap: clamp(18px, 2vw, 32px);
+    align-items: stretch;
+    margin-bottom: clamp(24px, 2.6vw, 36px);
+}
+
+/* Properly proportioned frame for 1024x1024 degital-compression.png without cropping subjects */
+.ex-metrology-feature {
+    height: clamp(400px, 40vw, 560px);
+}
+
+.ex-metrology-aside {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(22px, 2.4vw, 32px);
+    background: linear-gradient(145deg, var(--ex-cream) 0%, var(--ex-peach) 100%);
+    color: var(--ex-ink);
+    border: 1px solid var(--ex-orange-light);
+    border-left: 5px solid var(--ex-orange);
+    box-shadow: var(--ex-shadow-md);
+}
+
+.ex-metrology-aside-inner {
+    width: 100%;
+    max-width: 65%;
+}
+
+.ex-metrology-aside-code {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-heading);
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ex-orange-deep);
+}
+
+.ex-metrology-aside-code::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    background-color: var(--ex-orange);
+    transform: rotate(45deg);
+    flex-shrink: 0;
+}
+
+.ex-metrology-aside h3 {
+    margin-top: 8px;
+    font-size: clamp(24px, 2.1vw, 32px);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--ex-navy);
+}
+
+.ex-metrology-aside h3::after {
+    content: "";
+    display: block;
+    width: 44px;
+    height: 3px;
+    margin-top: 10px;
+    background: linear-gradient(90deg, var(--ex-orange), var(--ex-blue));
+}
+
+.ex-metrology-aside p {
+    margin-top: 10px;
+    font-size: clamp(15.5px, 1.1vw, 17px);
+    line-height: 1.56;
+    color: var(--ex-muted);
+}
+
+.ex-metrology-tags {
+    margin-top: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.ex-metrology-tags li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    background-color: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(245, 180, 119, 0.7);
+    font-family: var(--font-heading);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ex-navy);
+}
+
+.ex-metrology-tags li::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background-color: var(--ex-orange);
+    flex-shrink: 0;
+}
+
+.ex-metrology-btn {
+    margin-top: 18px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    background-color: var(--ex-blue);
+    color: var(--ex-white);
+    text-decoration: none;
+    font-family: var(--font-heading);
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    box-shadow: var(--ex-shadow-sm);
+    transition: background-color 0.25s var(--ex-ease), transform 0.25s var(--ex-ease);
+}
+
+.ex-metrology-btn:hover,
+.ex-metrology-btn:focus-visible {
+    background-color: var(--ex-orange);
+    transform: translateX(3px);
+}
+
+.ex-metrology-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(16px, 1.8vw, 26px);
+    margin-bottom: clamp(18px, 2vw, 26px);
+}
+
+.ex-metrology-pair .ex-plate {
+    height: clamp(340px, 30vw, 440px);
+}
+
+.ex-metrology-pair .ex-plate:last-child {
+    margin-top: 24px;
+}
+
+.ex-metrology-triptych {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(16px, 1.6vw, 24px);
+    margin-bottom: clamp(18px, 2vw, 26px);
+}
+
+.ex-metrology-triptych .ex-plate {
+    height: clamp(290px, 24vw, 350px);
+}
+
+/* Carefully calibrated focal points from inspected Material Testing photographs */
+.ex-pos-t1 img { object-position: center 14%; }
+.ex-pos-t2 img { object-position: center 35%; }
+.ex-pos-t3 img { object-position: center 18%; }
+.ex-pos-t4 img { object-position: center 36%; }
+.ex-pos-t5 img { object-position: center 22%; }
+.ex-pos-t6 img { object-position: center 24%; }
+.ex-pos-t7 img { object-position: center 16%; }
+.ex-pos-t8 img { object-position: center 20%; }
+.ex-pos-t9 img { object-position: center 28%; }
+
+/* ==========================================================================
+   6. ACT III — SOIL TESTING (Dual Counter-Flowing Cinema Reels)
+   ========================================================================== */
+.ex-reels-stack {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(18px, 2vw, 26px);
+}
+
+.ex-reel-shell {
+    --reel-gap: clamp(14px, 1.4vw, 22px);
+    --reel-w: clamp(280px, 27vw, 420px);
+    --reel-h: clamp(240px, 21vw, 320px);
+    position: relative;
+    width: 100%;
+    overflow: clip;
+    mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+}
+
+.ex-reel-track {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+}
+
+.ex-reel-track-left {
+    animation: ex-reel-left 56s linear infinite;
+}
+
+.ex-reel-track-right {
+    animation: ex-reel-right 64s linear infinite;
+}
+
+.ex-reel-shell:hover .ex-reel-track,
+.ex-reel-shell:focus-within .ex-reel-track {
+    animation-play-state: paused;
+}
+
+.ex-reel-group {
+    display: flex;
+    gap: var(--reel-gap);
+    padding-right: var(--reel-gap);
+    flex-shrink: 0;
+}
+
+.ex-reel-card {
+    flex: 0 0 var(--reel-w);
+    width: var(--reel-w);
+    height: var(--reel-h);
+}
+
+.ex-reel-footer {
+    margin-top: 20px;
+    display: flex;
+    justify-content: flex-end;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ex-navy);
+}
+
+/* Preserved focal points — Soil Testing */
+.ex-pos-s1 img { object-position: center 32%; }
+.ex-pos-s2 img { object-position: center 26%; }
+.ex-pos-s3 img { object-position: center 28%; }
+.ex-pos-s4 img { object-position: center 22%; }
+.ex-pos-s5 img { object-position: center 40%; }
+.ex-pos-s6 img { object-position: center 48%; }
+.ex-pos-s7 img { object-position: center 44%; }
+.ex-pos-s8 img { object-position: center 40%; }
+.ex-pos-s9 img { object-position: center 30%; }
+.ex-pos-s10 img { object-position: center 28%; }
+
+/* ==========================================================================
+   7. ACT IV — LAB PHOTOS (Pure CSS Expanding Flex-Accordion Blades)
+   ========================================================================== */
+.ex-accordion {
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+    height: clamp(420px, 56vh, 580px);
+}
+
+.ex-blade {
+    flex: 1 1 0%;
+    min-width: 0;
+    height: 100%;
+    transition: flex-grow 0.65s var(--ex-ease), border-color 0.4s var(--ex-ease), box-shadow 0.4s var(--ex-ease);
+}
+
+.ex-blade .ex-plate-media img {
+    filter: brightness(0.92);
+}
+
+.ex-blade .ex-plate-subtitle {
+    margin-top: 0;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height 0.45s var(--ex-ease), opacity 0.4s var(--ex-ease), margin-top 0.35s var(--ex-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .ex-accordion:hover .ex-blade:not(:hover):not(:focus-within) {
+        flex-grow: 0.72;
+    }
+
+    .ex-blade:hover,
+    .ex-blade:focus-within {
+        flex-grow: 3.1;
+        transform: none;
+        border-color: var(--ex-orange);
+    }
+
+    .ex-blade:hover .ex-plate-media img,
+    .ex-blade:focus-within .ex-plate-media img {
+        filter: brightness(1);
+        transform: scale(1.03);
+    }
+
+    .ex-blade:hover .ex-plate-subtitle,
+    .ex-blade:focus-within .ex-plate-subtitle {
+        max-height: 80px;
+        opacity: 1;
+        margin-top: 2px;
+    }
+}
+
+/* Preserved focal points — Lab Photos */
+.ex-pos-l1 img { object-position: center 48%; }
+.ex-pos-l2 img { object-position: center 45%; }
+.ex-pos-l3 img { object-position: center 48%; }
+.ex-pos-l4 img { object-position: center 42%; }
+
+/* ==========================================================================
+   8. ACT V — CERTIFICATIONS & ACCREDITATIONS (Light Authority Monoliths)
+   ========================================================================== */
+.ex-monolith-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(18px, 2vw, 30px);
+}
+
+.ex-monolith {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: clamp(18px, 2vw, 28px);
+    padding: clamp(24px, 2.5vw, 34px);
+    background-color: var(--ex-white);
+    border: 1px solid var(--ex-hairline-strong);
+    box-shadow: var(--ex-shadow-sm);
+    transition: transform 0.35s var(--ex-ease), border-color 0.35s var(--ex-ease), box-shadow 0.35s var(--ex-ease);
+}
+
+.ex-monolith::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: linear-gradient(180deg, var(--ex-orange), var(--ex-blue));
+}
+
+.ex-monolith:hover {
+    transform: translateY(-4px);
+    border-color: var(--ex-orange);
+    box-shadow: var(--ex-shadow-warm);
+}
+
+.ex-monolith-logo {
+    width: clamp(86px, 7vw, 114px);
+    height: clamp(82px, 6.5vw, 106px);
+    padding: 10px;
+    background-color: var(--ex-ivory);
+    border: 1px solid var(--ex-hairline);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.ex-monolith-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.ex-monolith-body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+}
+
+.ex-monolith-title {
+    font-family: var(--font-heading);
+    font-size: 1.14rem;
+    font-weight: 700;
+    color: var(--ex-navy);
+}
+
+.ex-monolith-desc {
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: var(--ex-muted);
+}
+
+.ex-monolith-link {
+    margin-top: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border: 1px solid var(--ex-blue);
+    background: var(--ex-blue);
+    font-family: var(--font-heading);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ex-white);
+    text-decoration: none;
+    transition: background-color 0.25s var(--ex-ease), border-color 0.25s var(--ex-ease), gap 0.25s var(--ex-ease);
+}
+
+.ex-monolith-link:hover,
+.ex-monolith-link:focus-visible {
+    background-color: var(--ex-orange);
+    border-color: var(--ex-orange);
+    gap: 12px;
+}
+
+/* ==========================================================================
+   9. ACT VI — INFRASTRUCTURE SECTORS (Light Architectural Spec Matrix)
+   ========================================================================== */
+.ex-matrix {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--ex-hairline-strong);
+    border-left: 1px solid var(--ex-hairline-strong);
+    box-shadow: var(--ex-shadow-sm);
+}
+
+.ex-matrix-cell {
+    position: relative;
+    padding: clamp(26px, 2.8vw, 38px);
+    background-color: var(--ex-ivory);
+    border-right: 1px solid var(--ex-hairline-strong);
+    border-bottom: 1px solid var(--ex-hairline-strong);
+    transition: background-color 0.35s var(--ex-ease);
+}
+
+.ex-matrix-cell::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--ex-orange), var(--ex-blue));
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.38s var(--ex-ease);
+}
+
+.ex-matrix-cell:hover {
+    background-color: var(--ex-cream);
+}
+
+.ex-matrix-cell:hover::after {
+    transform: scaleX(1);
+}
+
+.ex-matrix-code {
+    display: inline-block;
+    font-family: var(--font-heading);
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    color: var(--ex-orange);
+    margin-bottom: 12px;
+}
+
+.ex-matrix-cell h3 {
+    font-size: 1.16rem;
+    font-weight: 700;
+    color: var(--ex-navy);
+    margin-bottom: 10px;
+}
+
+.ex-matrix-cell p {
+    font-size: 0.93rem;
+    line-height: 1.65;
+    color: var(--ex-muted);
+}
+
+/* ==========================================================================
+   10. ACT VII — INSTITUTIONAL CLIENTS (4-Column Centered Corporate Cards)
+   ========================================================================== */
+.ex-act-grey {
+    background-color: #F6F7F9;
+    color: var(--ex-ink);
+    border-top: 1px solid #E8E8EA;
+}
+
+.ex-gov-cards {
+    --gov-gap: 14px;
+    --gov-card-w: 230px;
+    width: 90%;
+    max-width: calc(4 * var(--gov-card-w) + 3 * var(--gov-gap));
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--gov-gap);
+}
+
+.ex-gov-item {
+    flex: 0 0 calc((100% - 3 * var(--gov-gap)) / 4);
+    max-width: calc((100% - 3 * var(--gov-gap)) / 4);
+    height: 68px;
+    padding: 10px 14px;
+    background-color: #FFFFFF;
+    border: 1px solid #E8E8EA;
+    border-bottom: 3px solid #E8751A;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-bottom-color 0.22s ease;
+}
+
+.ex-gov-item:hover,
+.ex-gov-item:focus-visible {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(245, 158, 63, 0.18);
+    border-bottom-color: #F59E3F;
+}
+
+.ex-gov-item:focus-visible {
+    outline: 2px solid var(--ex-orange);
+    outline-offset: 3px;
+}
+
+.ex-gov-name {
+    font-family: var(--font-heading);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.25;
+    color: #222222;
+    white-space: nowrap;
+}
+
+/* ==========================================================================
+   11. FULL-SCREEN CSS-ONLY :target IMAGE VIEWER (Zero JavaScript)
+   ========================================================================== */
+.ex-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 1500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(10px, 2vw, 24px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.3s var(--ex-ease), visibility 0.3s var(--ex-ease);
+}
+
+.ex-lightbox:target {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.ex-lightbox-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 249, 242, 0.96);
+    backdrop-filter: blur(18px);
+}
+
+.ex-lightbox-dialog {
+    position: relative;
+    z-index: 1;
+    width: min(96vw, 1380px);
+    height: min(94dvh, 920px);
+    display: flex;
+    flex-direction: column;
+    background-color: var(--ex-white);
+    border: 1px solid var(--ex-orange-light);
+    border-top: 4px solid var(--ex-orange);
+    box-shadow: 0 28px 72px rgba(0, 41, 82, 0.18);
+    padding: clamp(14px, 1.8vw, 24px);
+    transform: scale(0.96) translateY(12px);
+    transition: transform 0.36s var(--ex-ease);
+}
+
+.ex-lightbox:target .ex-lightbox-dialog {
+    transform: scale(1) translateY(0);
+}
+
+.ex-lightbox-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--ex-hairline);
+    flex-shrink: 0;
+}
+
+.ex-lightbox-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.ex-lightbox-cat {
+    padding: 5px 14px;
+    background-color: var(--ex-peach);
+    border: 1px solid var(--ex-orange-light);
+    color: var(--ex-navy);
+    font-family: var(--font-heading);
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.ex-lightbox-counter {
+    font-family: var(--font-heading);
+    font-size: 0.86rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--ex-blue);
+}
+
+.ex-lightbox-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border: 1px solid var(--ex-navy);
+    background-color: var(--ex-navy);
+    color: var(--ex-white);
+    text-decoration: none;
+    font-family: var(--font-heading);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: background-color 0.24s var(--ex-ease), border-color 0.24s var(--ex-ease);
+}
+
+.ex-lightbox-close:hover,
+.ex-lightbox-close:focus-visible {
+    background-color: var(--ex-orange);
+    border-color: var(--ex-orange);
+}
+
+.ex-lightbox-stage {
+    flex: 1 1 auto;
+    min-height: 0;
+    margin-top: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(10px, 1.8vw, 22px);
+}
+
+.ex-lightbox-figure {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.ex-lightbox-img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: calc(94dvh - 185px);
+    object-fit: contain;
+    background-color: var(--ex-ivory);
+    border: 1px solid var(--ex-hairline);
+    padding: 6px;
+    box-shadow: 0 14px 36px rgba(0, 41, 82, 0.12);
+}
+
+.ex-lightbox-caption {
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.ex-lightbox-caption strong {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: clamp(1rem, 1.25vw, 1.2rem);
+    font-weight: 800;
+    color: var(--ex-navy);
+}
+
+.ex-lightbox-caption span {
+    display: block;
+    margin-top: 2px;
+    font-size: 0.92rem;
+    color: var(--ex-muted);
+}
+
+.ex-lightbox-nav {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid var(--ex-orange-light);
+    background-color: var(--ex-cream);
+    color: var(--ex-navy);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 1.65rem;
+    line-height: 1;
+    flex-shrink: 0;
+    box-shadow: var(--ex-shadow-sm);
+    transition: background-color 0.24s var(--ex-ease), border-color 0.24s var(--ex-ease), color 0.24s var(--ex-ease), transform 0.24s var(--ex-ease);
+}
+
+.ex-lightbox-nav:hover,
+.ex-lightbox-nav:focus-visible {
+    background-color: var(--ex-orange);
+    border-color: var(--ex-orange);
+    color: var(--ex-white);
+    transform: scale(1.06);
+}
+
+/* ==========================================================================
+   12. KEYFRAMES
+   ========================================================================== */
+@keyframes ex-ken-burns {
+    0% { transform: scale(1) translate3d(0, 0, 0); }
+    100% { transform: scale(1.065) translate3d(-1%, -0.8%, 0); }
+}
+
+@keyframes ex-rise-in {
+    0% { opacity: 0; transform: translate3d(0, 22px, 0); }
+    100% { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes ex-laser-sweep {
+    0% { transform: scaleX(0); }
+    100% { transform: scaleX(1); }
+}
+
+@keyframes ex-pulse-dot {
+    0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(232, 117, 36, 0.55); }
+    50% { opacity: 0.6; box-shadow: 0 0 0 8px rgba(232, 117, 36, 0); }
+}
+
+@keyframes ex-reel-left {
+    0% { transform: translate3d(0, 0, 0); }
+    100% { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes ex-reel-right {
+    0% { transform: translate3d(-50%, 0, 0); }
+    100% { transform: translate3d(0, 0, 0); }
+}
+
+@keyframes ex-scroll-reveal {
+    0% { opacity: 0; transform: translate3d(0, 24px, 0); }
+    100% { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes ex-clip-reveal {
+    0% { opacity: 0.25; clip-path: inset(8% 0 0 0); }
+    100% { opacity: 1; clip-path: inset(0 0 0 0); }
+}
+
+@keyframes ex-subtle-parallax {
+    0% { transform: translate3d(0, -2.5%, 0) scale(1.05); }
+    100% { transform: translate3d(0, 2.5%, 0) scale(1.05); }
+}
+
+@keyframes ex-nudge-right {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(5px); }
+}
+
+/* ==========================================================================
+   13. RESPONSIVE BREAKPOINTS (Desktop -> Laptop -> Tablet -> Mobile)
+   ========================================================================== */
+@media (max-width: 1120px) {
+    .ex-split-layout,
+    .ex-metrology-hero {
+        grid-template-columns: 1fr;
+    }
+
+    .ex-split-sticky {
+        position: static;
+    }
+
+    .ex-metrology-aside-inner {
+        max-width: 78%;
+    }
+
+    .ex-accordion {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        height: auto;
+        gap: 16px;
+    }
+
+    .ex-blade {
+        height: 320px;
+    }
+
+    .ex-blade .ex-plate-media img {
+        filter: none;
+    }
+
+    .ex-blade .ex-plate-subtitle {
+        max-height: none;
+        opacity: 1;
+    }
+
+    .ex-matrix {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 1024px) {
+    .ex-gov-cards {
+        max-width: calc(3 * var(--gov-card-w) + 2 * var(--gov-gap));
+    }
+
+    .ex-gov-item {
+        flex: 0 0 calc((100% - 2 * var(--gov-gap)) / 3);
+        max-width: calc((100% - 2 * var(--gov-gap)) / 3);
+    }
+}
+
+@media (max-width: 820px) {
+    .ex-hero {
+        min-height: auto;
+    }
+
+    .ex-hero-bottom-row {
+        grid-template-columns: 1fr;
+        align-items: start;
+    }
+
+    .ex-hero-frame {
+        inset: 10px;
+    }
+
+    .ex-metrology-pair,
+    .ex-metrology-triptych,
+    .ex-monolith-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ex-metrology-pair .ex-plate:last-child {
+        margin-top: 0;
+    }
+
+    .ex-diptych-wide-left,
+    .ex-diptych-wide-right {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ex-reel-shell {
+        --reel-w: clamp(250px, 46vw, 330px);
+        --reel-h: clamp(210px, 34vw, 270px);
+    }
+}
+
+@media (max-width: 640px) {
+    #main-content.gallery-page-main .container {
+        padding-inline: 16px;
+    }
+
+    .ex-act {
+        padding-block: 48px;
+    }
+
+    .ex-diptych-wide-left,
+    .ex-diptych-wide-right,
+    .ex-accordion,
+    .ex-matrix {
+        grid-template-columns: 1fr;
+    }
+
+    .ex-filmstrip-hero,
+    .ex-diptych .ex-plate,
+    .ex-metrology-feature,
+    .ex-metrology-pair .ex-plate,
+    .ex-metrology-triptych .ex-plate,
+    .ex-blade {
+        height: 280px;
+    }
+
+    .ex-plate-expand {
+        display: none;
+    }
+
+    .ex-metrology-aside-inner {
+        max-width: 100%;
+    }
+
+    .ex-reel-shell {
+        --reel-w: clamp(240px, 76vw, 310px);
+        --reel-h: clamp(210px, 58vw, 260px);
+        mask-image: none;
+    }
+
+    .ex-monolith {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .ex-lightbox {
+        padding: 8px;
+    }
+
+    .ex-lightbox-dialog {
+        width: 98vw;
+        height: 94dvh;
+        padding: 12px;
+    }
+
+    .ex-lightbox-nav {
+        width: 38px;
+        height: 38px;
+        font-size: 1.35rem;
+    }
+
+    .ex-lightbox-img {
+        max-height: calc(94dvh - 190px);
+    }
+}
+
+@media (max-width: 700px) {
+    .ex-gov-cards {
+        max-width: calc(2 * var(--gov-card-w) + var(--gov-gap));
+    }
+
+    .ex-gov-item {
+        flex: 0 0 calc((100% - var(--gov-gap)) / 2);
+        max-width: calc((100% - var(--gov-gap)) / 2);
+        height: 64px;
+    }
+
+    .ex-gov-name {
+        font-size: clamp(13px, 3.4vw, 14px);
+    }
+}
+
+@media (max-width: 600px) {
+    .ex-plate-caption {
+        padding: 6px 10px;
+    }
+
+    .ex-plate-title,
+    .ex-filmstrip-hero .ex-plate-title {
+        font-size: 13px;
+    }
+
+    .ex-plate-subtitle {
+        font-size: 11px;
+    }
+
+    .ex-plate-index {
+        padding: 2px 7px;
+        font-size: 10px;
+    }
+}
+
+@media (max-width: 420px) {
+    .ex-gov-cards {
+        max-width: var(--gov-card-w);
+    }
+
+    .ex-gov-item {
+        flex: 0 0 100%;
+        max-width: 100%;
+        height: 62px;
+    }
+}
+
+/* ==========================================================================
+   14. REDUCED MOTION ACCESSIBILITY
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+    .ex-hero-img,
+    .ex-hero-top-meta,
+    .ex-hero-title,
+    .ex-hero-title-accent::after,
+    .ex-hero-bottom-row,
+    .ex-dock,
+    .ex-scroll-pulse,
+    .ex-reveal,
+    .ex-clip-reveal,
+    .ex-parallax-img,
+    .ex-story-ornament,
+    .ex-story-eyebrow,
+    .ex-story-title,
+    .ex-story-divider-bar,
+    .ex-story-lead,
+    .ex-story-highlights,
+    .ex-story-discover,
+    .ex-story-discover-arrow {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+        clip-path: none !important;
+    }
+
+    .ex-story-highlight,
+    .ex-gov-item {
+        transition-duration: 0.01ms !important;
+    }
+
+    .ex-reel-shell {
+        overflow-x: auto;
+        mask-image: none;
+    }
+
+    .ex-reel-track {
+        animation: none !important;
+    }
+
+    .ex-plate,
+    .ex-plate-media img,
+    .ex-plate-caption,
+    .ex-blade,
+    .ex-lightbox,
+    .ex-lightbox-dialog {
+        transition-duration: 0.01ms !important;
+    }
+}
