@@ -606,28 +606,6 @@
     color: var(--ex-navy);
 }
 
-.ex-plate-expand {
-    position: absolute;
-    top: 16px;
-    right: 16px;
-    z-index: 3;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 5px 11px;
-    background: var(--ex-orange);
-    color: var(--ex-white);
-    box-shadow: 0 6px 16px rgba(232, 117, 36, 0.32);
-    font-family: var(--font-heading);
-    font-size: 0.68rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    opacity: 0;
-    transform: translateY(-6px);
-    transition: opacity 0.32s var(--ex-ease), transform 0.32s var(--ex-ease);
-}
-
 .ex-plate-caption {
     position: absolute;
     left: 12px;
@@ -686,12 +664,6 @@
 .ex-plate:focus-within .ex-plate-reticle::before,
 .ex-plate:focus-within .ex-plate-reticle::after {
     border-color: var(--ex-orange);
-}
-
-.ex-plate:hover .ex-plate-expand,
-.ex-plate:focus-within .ex-plate-expand {
-    opacity: 1;
-    transform: translateY(0);
 }
 
 .ex-plate:hover .ex-plate-caption,
@@ -1827,10 +1799,6 @@
     .ex-metrology-triptych .ex-plate,
     .ex-blade {
         height: 280px;
-    }
-
-    .ex-plate-expand {
-        display: none;
     }
 
     .ex-metrology-aside-inner {
