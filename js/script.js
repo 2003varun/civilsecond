@@ -186,8 +186,9 @@
         backToTop: document.getElementById('back-to-top'),
         revealItems: Array.from(document.querySelectorAll('.reveal')),
         openInquiryBtn: document.getElementById('open-inquiry-btn'),
-        inquiryTriggers: Array.from(document.querySelectorAll('#open-inquiry-btn, [data-open-inquiry]')),
-        inquiryModal: document.getElementById('inquiry-modal'),
+inquiryTriggers: Array.from(document.querySelectorAll(
+    '#open-inquiry-btn, [data-open-inquiry]:not(.ex-plate-link):not(.ex-lightbox-nav):not(.ex-lightbox-close):not(.ex-lightbox-backdrop)'
+)),        inquiryModal: document.getElementById('inquiry-modal'),
         modalDialog: document.querySelector('#inquiry-modal .modal-dialog'),
         closeModalBtn: document.getElementById('modal-close-btn'),
         inquiryForm: document.getElementById('inquiry-form'),
@@ -470,7 +471,7 @@
             const { hash } = window.location;
             if (!hash) return;
             const targetEl = document.querySelector(hash);
-            if (targetEl) {
+            if (targetEl && !targetEl.classList.contains('ex-lightbox')) {
                 scrollToSection(targetEl, true);
             }
         });
@@ -768,132 +769,284 @@
     /* ----------------------------------------------------------------------
        7. Gallery Lightbox Preview (Independent Category Groups)
        ---------------------------------------------------------------------- */
-    function initGalleryLightbox() {
-        const lightbox = document.getElementById('gallery-lightbox');
-        const grids = Array.from(document.querySelectorAll('[data-gallery-grid]'));
-        if (!lightbox || !grids.length) return;
+    
+function initGalleryLightbox() {
+    const collection = document.querySelector('.ex-lightbox-collection');
 
-        const imgEl = document.getElementById('lightbox-img');
-        const captionEl = document.getElementById('lightbox-caption');
-        const titleEl = document.getElementById('lightbox-title');
-        const counterEl = document.getElementById('lightbox-counter');
-        const closeBtn = document.getElementById('lightbox-close-btn');
-        const prevBtn = document.getElementById('lightbox-prev-btn');
-        const nextBtn = document.getElementById('lightbox-next-btn');
+    if (!collection) return;
 
-        let activeItems = [];
-        let activeIndex = 0;
-        let activeCategory = '';
-        let lastTrigger = null;
+    const allLightboxes = Array.from(
+        collection.querySelectorAll('.ex-lightbox')
+    );
 
-        function setPageInert(isInert) {
-            const targets = [
-                elements.header,
-                elements.main,
-                elements.footer,
-                elements.backToTop
-            ].filter(Boolean);
-            targets.forEach((node) => {
-                node.inert = isInert;
-                if (isInert) node.setAttribute('aria-hidden', 'true');
-                else node.removeAttribute('aria-hidden');
-            });
+    if (!allLightboxes.length) return;
+
+    // Reuse the first existing lightbox as the shared viewer.
+    const lightbox = allLightboxes[0];
+
+    const imgEl = lightbox.querySelector('.ex-lightbox-img');
+    const categoryEl = lightbox.querySelector('.ex-lightbox-cat');
+    const counterEl = lightbox.querySelector('.ex-lightbox-counter');
+    const titleEl = lightbox.querySelector('.ex-lightbox-caption strong');
+    const subtitleEl = lightbox.querySelector('.ex-lightbox-caption span');
+
+    const closeBtn = lightbox.querySelector('.ex-lightbox-close');
+    const prevBtn = lightbox.querySelector('.ex-lightbox-nav:first-of-type');
+    const navButtons = lightbox.querySelectorAll('.ex-lightbox-nav');
+    const nextBtn = navButtons.length > 1 ? navButtons[1] : null;
+    const backdrop = lightbox.querySelector('.ex-lightbox-backdrop');
+
+    if (!imgEl || !closeBtn || !prevBtn || !nextBtn) {
+        console.error('Gallery lightbox: Required elements are missing.');
+        return;
+    }
+
+    // Prevent the inquiry modal from intercepting gallery clicks.
+    document.querySelectorAll(
+        '.ex-plate-link[href^="#lb-"], ' +
+        '.ex-lightbox-collection .ex-lightbox-backdrop, ' +
+        '.ex-lightbox-collection .ex-lightbox-close, ' +
+        '.ex-lightbox-collection .ex-lightbox-nav'
+    ).forEach((element) => {
+        element.removeAttribute('data-open-inquiry');
+    });
+
+    // Keep each gallery category in its own independent list.
+    const galleryGroups = new Map();
+    const itemById = new Map();
+
+    allLightboxes.forEach((node) => {
+        const match = node.id.match(/^lb-(mobile|test|soil|lab)-\d+$/);
+
+        if (!match) return;
+
+        const groupKey = match[1];
+
+        const image = node.querySelector('.ex-lightbox-img');
+        const caption = node.querySelector('.ex-lightbox-caption');
+
+        if (!image) return;
+
+        const item = {
+            id: node.id,
+            groupKey,
+            src: image.getAttribute('src') || '',
+            alt: image.getAttribute('alt') || '',
+            category: node.querySelector('.ex-lightbox-cat')?.textContent.trim() || '',
+            title: caption?.querySelector('strong')?.textContent.trim() || '',
+            subtitle: caption?.querySelector('span')?.textContent.trim() || ''
+        };
+
+        if (!galleryGroups.has(groupKey)) {
+            galleryGroups.set(groupKey, []);
         }
 
-        function renderSlide() {
-            const current = activeItems[activeIndex];
-            if (!current || !imgEl) return;
-            imgEl.src = current.src;
-            imgEl.alt = current.alt;
-            if (captionEl) captionEl.textContent = current.caption || current.alt;
-            if (titleEl) titleEl.textContent = activeCategory;
-            if (counterEl) counterEl.textContent = `${activeIndex + 1} / ${activeItems.length}`;
+        galleryGroups.get(groupKey).push(item);
+        itemById.set(item.id, item);
+    });
+
+    let activeItems = [];
+    let activeIndex = 0;
+    let lastTrigger = null;
+
+    function renderSlide() {
+        const current = activeItems[activeIndex];
+
+        if (!current) return;
+
+        imgEl.src = current.src;
+        imgEl.alt = current.alt;
+
+        if (categoryEl) {
+            categoryEl.textContent = current.category;
         }
 
-        function openLightbox(category, items, startIndex, triggerEl) {
-            if (!items.length) return;
-            activeCategory = category;
-            activeItems = items;
-            activeIndex = startIndex;
-            lastTrigger = triggerEl || document.activeElement;
-            const portfolioGrid = lastTrigger && typeof lastTrigger.closest === 'function'
-                ? lastTrigger.closest('.gallery-portfolio-grid')
-                : null;
-            if (portfolioGrid) {
-                portfolioGrid.classList.add('is-lightbox-paused');
+        if (titleEl) {
+            titleEl.textContent = current.title;
+        }
+
+        if (subtitleEl) {
+            subtitleEl.textContent = current.subtitle;
+        }
+
+        if (counterEl) {
+            counterEl.textContent =
+                `${activeIndex + 1} / ${activeItems.length}`;
+        }
+    }
+
+    function openLightbox(item, trigger) {
+        const items = galleryGroups.get(item.groupKey);
+
+        if (!items || !items.length) return;
+
+        activeItems = items;
+        activeIndex = items.findIndex(
+            (entry) => entry.id === item.id
+        );
+
+        if (activeIndex < 0) return;
+
+        lastTrigger = trigger;
+
+        renderSlide();
+
+        lightbox.classList.add('is-open');
+        document.body.classList.add('modal-open');
+
+        closeBtn.focus();
+    }
+
+    function closeLightbox() {
+        if (!lightbox.classList.contains('is-open')) return;
+
+        lightbox.classList.remove('is-open');
+        document.body.classList.remove('modal-open');
+
+        activeItems = [];
+        activeIndex = 0;
+
+        if (lastTrigger && typeof lastTrigger.focus === 'function') {
+            lastTrigger.focus();
+        }
+
+        lastTrigger = null;
+    }
+
+    function stepSlide(direction) {
+        if (!activeItems.length) return;
+
+        activeIndex =
+            (activeIndex + direction + activeItems.length) %
+            activeItems.length;
+
+        renderSlide();
+    }
+
+    // Open the exact image clicked by the user.
+    document.querySelectorAll(
+        '.ex-plate-link[href^="#lb-"]'
+    ).forEach((link) => {
+        link.addEventListener('click', (event) => {
+            event.preventDefault();
+            event.stopPropagation();
+
+            const targetId = link.getAttribute('href').slice(1);
+            const item = itemById.get(targetId);
+
+            if (item) {
+                openLightbox(item, link);
             }
-            renderSlide();
-            lightbox.hidden = false;
-            document.body.classList.add('modal-open');
-            setPageInert(true);
-            if (closeBtn) closeBtn.focus();
-        }
-
-        function closeLightbox() {
-            if (lightbox.hidden) return;
-            lightbox.hidden = true;
-            document.body.classList.remove('modal-open');
-            setPageInert(false);
-            document.querySelectorAll('.gallery-portfolio-grid.is-lightbox-paused').forEach((grid) => {
-                grid.classList.remove('is-lightbox-paused');
-            });
-            if (lastTrigger && typeof lastTrigger.closest === 'function' && lastTrigger.closest('.gallery-marquee-track')) {
-                if (typeof lastTrigger.blur === 'function') {
-                    lastTrigger.blur();
-                }
-            } else if (lastTrigger && typeof lastTrigger.focus === 'function') {
-                lastTrigger.focus();
-            }
-        }
-
-        function stepSlide(delta) {
-            if (!activeItems.length) return;
-            activeIndex = (activeIndex + delta + activeItems.length) % activeItems.length;
-            renderSlide();
-        }
-
-        grids.forEach((grid) => {
-            const category = grid.getAttribute('data-gallery-grid') || 'Gallery';
-            const cards = Array.from(grid.querySelectorAll('.gallery-photo-card'));
-            const items = cards
-                .map((card) => {
-                    const thumb = card.querySelector('img');
-                    if (!thumb) return null;
-                    const cardTitle = card.querySelector('.gallery-card-title')?.textContent.trim() || '';
-                    const cardSubtitle = card.querySelector('.gallery-card-subtitle')?.textContent.trim() || '';
-                    const combinedCaption = [cardTitle, cardSubtitle].filter(Boolean).join(' — ');
-                    return {
-                        src: thumb.getAttribute('src') || '',
-                        alt: thumb.getAttribute('alt') || category,
-                        caption: combinedCaption || thumb.getAttribute('alt') || category
-                    };
-                })
-                .filter(Boolean);
-
-            cards.forEach((card, index) => {
-                card.addEventListener('click', () => openLightbox(category, items, index, card));
-            });
         });
+    });
 
-        if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
-        if (prevBtn) prevBtn.addEventListener('click', () => stepSlide(-1));
-        if (nextBtn) nextBtn.addEventListener('click', () => stepSlide(1));
+    // Close button.
+    closeBtn.addEventListener('click', (event) => {
+        event.preventDefault();
+        closeLightbox();
+    });
 
-        lightbox.addEventListener('click', (event) => {
-            if (event.target === lightbox) closeLightbox();
-        });
+    // Previous and Next buttons.
+    prevBtn.addEventListener('click', (event) => {
+        event.preventDefault();
+        stepSlide(-1);
+    });
 
-        document.addEventListener('keydown', (event) => {
-            if (lightbox.hidden) return;
-            if (event.key === 'Escape') {
-                closeLightbox();
-            } else if (event.key === 'ArrowLeft') {
-                stepSlide(-1);
-            } else if (event.key === 'ArrowRight') {
-                stepSlide(1);
-            }
+    nextBtn.addEventListener('click', (event) => {
+        event.preventDefault();
+        stepSlide(1);
+    });
+
+    // Clicking the backdrop does not close the lightbox.
+    if (backdrop) {
+        backdrop.addEventListener('click', (event) => {
+            event.preventDefault();
         });
     }
+
+    // Keyboard navigation.
+    document.addEventListener('keydown', (event) => {
+        if (!lightbox.classList.contains('is-open')) return;
+
+        if (event.key === 'Escape') {
+            event.preventDefault();
+            closeLightbox();
+        } else if (event.key === 'ArrowLeft') {
+            event.preventDefault();
+            stepSlide(-1);
+        } else if (event.key === 'ArrowRight') {
+            event.preventDefault();
+            stepSlide(1);
+        }
+    });
+}
+
+
+/* ----------------------------------------------------------------------
+   CSS Gallery Lightbox Keyboard Navigation
+   ---------------------------------------------------------------------- */
+
+function initCssGalleryKeyboardNavigation() {
+    document.addEventListener('keydown', (event) => {
+        const activeLightbox = document.querySelector('.ex-lightbox:target');
+
+        if (!activeLightbox) return;
+
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') {
+            return;
+        }
+
+        if (event.target.closest('input, textarea, select, [contenteditable="true"]')) {
+            return;
+        }
+
+        event.preventDefault();
+
+        const direction = event.key === 'ArrowLeft'
+            ? 'Previous image'
+            : 'Next image';
+
+        const navigationButton = activeLightbox.querySelector(
+            `.ex-lightbox-nav[aria-label="${direction}"]`
+        );
+
+        if (navigationButton) {
+            navigationButton.click();
+        }
+    });
+}
+
+/* ----------------------------------------------------------------------
+   Gallery CSS Lightbox Keyboard Navigation
+   ---------------------------------------------------------------------- */
+function initCssGalleryLightboxKeyboard() {
+    document.addEventListener('keydown', (event) => {
+        const activeLightbox = document.querySelector('.ex-lightbox:target');
+
+        if (!activeLightbox) return;
+
+        if (event.key === 'ArrowLeft') {
+            event.preventDefault();
+            activeLightbox
+                .querySelector('[aria-label="Previous image"]')
+                ?.click();
+        }
+
+        if (event.key === 'ArrowRight') {
+            event.preventDefault();
+            activeLightbox
+                .querySelector('[aria-label="Next image"]')
+                ?.click();
+        }
+
+        if (event.key === 'Escape') {
+            event.preventDefault();
+            activeLightbox
+                .querySelector('.ex-lightbox-close')
+                ?.click();
+        }
+    });
+}
 
     /* ----------------------------------------------------------------------
        Initialize All Modules
@@ -919,6 +1072,8 @@
         initScrollReveal();
         initInquiryModal();
         initGalleryLightbox();
+        initCssGalleryKeyboardNavigation();
+        initCssGalleryLightboxKeyboard();
     }
 
     if (document.readyState === 'loading') {
