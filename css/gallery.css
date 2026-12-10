@@ -1963,3 +1963,20 @@
         transition-duration: 0.01ms !important;
     }
 }
+
+/* Soil Testing – Replace Pink Background with Light Blue */
+#gallery-soil-test.ex-act-peach {
+    background: linear-gradient(
+        180deg,
+        #cbeaf1 0%,
+        #FFFFFF 100%
+    );
+
+    border-top: 1px solid #D9E5EF;
+    border-bottom: 1px solid #D9E5EF;
+}
+/* Soil Testing – Remove White Fade from Image Reel Edges */
+#gallery-soil-test .ex-reel-shell {
+    -webkit-mask-image: none;
+    mask-image: none;
+}
