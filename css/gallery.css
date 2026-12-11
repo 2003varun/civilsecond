@@ -208,10 +208,10 @@
 }
 
 .ex-hero-title {
-    max-width: 14ch;
+    max-width: none;
     font-family: var(--font-heading);
-    font-size: clamp(2.50rem, 5.0vw, 4.1rem);
-    font-weight: 700;
+    font-size: clamp(2.50rem, 5.0vw, 3.9rem);
+    font-weight: 600;
     line-height: 1.04;
     letter-spacing: -0.03em;
     color: var(--ex-navy);
@@ -222,17 +222,6 @@
     display: block;
     color: var(--ex-blue);
     position: relative;
-}
-
-.ex-hero-title-accent::after {
-    content: "";
-    display: block;
-    width: clamp(96px, 14vw, 180px);
-    height: 4px;
-    margin-top: 18px;
-    background: linear-gradient(90deg, var(--ex-orange) 0%, var(--ex-blue) 100%);
-    transform-origin: left center;
-    animation: ex-laser-sweep 0.9s var(--ex-ease) 0.4s both;
 }
 
 .ex-hero-bottom-row {
@@ -711,13 +700,14 @@
 
 .ex-split-sticky {
     position: sticky;
-    top: calc(var(--header-height, 104px) + 28px);
+    top: calc(var(--header-height, 104px) + 24px);
     padding: clamp(26px, 2.8vw, 38px);
     background: linear-gradient(155deg, var(--ex-cream) 0%, var(--ex-peach) 100%);
     border: 1px solid var(--ex-orange-light);
     border-top: 4px solid var(--ex-orange);
     box-shadow: var(--ex-shadow-warm);
     overflow: hidden;
+    margin-top: -10px;
 }
 
 .ex-story-panel::after {
@@ -1083,7 +1073,7 @@
 }
 
 .ex-metrology-pair .ex-plate:last-child {
-    margin-top: 24px;
+    margin-top: 0px;
 }
 
 .ex-metrology-triptych {
@@ -2256,11 +2246,11 @@
     display: none !important;
 }
 
-.ex-dock-link.active {
+/* .ex-dock-link.active {
     color: var(--ex-blue);
     background-color: var(--ex-peach);
-}
+} */
 
-.ex-dock-link.active::after {
+/* .ex-dock-link.active::after {
     transform: scaleX(1);
-}
+} */
