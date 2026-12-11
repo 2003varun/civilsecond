@@ -289,9 +289,17 @@
     position: relative;
     z-index: 3;
     border-top: 1px solid var(--ex-hairline-strong);
+    border-bottom: 1px solid var(--ex-hairline-strong);
     background: rgba(255, 249, 242, 0.9);
     backdrop-filter: blur(14px);
     animation: ex-rise-in 0.9s var(--ex-ease) 0.34s both;
+    margin-bottom: 5px;
+}
+
+.gallery-tabs-nav {
+    border-top: 1px solid #ddd;
+    border-bottom: 1px solid #ddd;
+    margin-bottom: 5px;
 }
 
 .gallery-page-main.is-hero-view .ex-dock {
