@@ -2251,3 +2251,16 @@
     }
 }
 
+/* Gallery tab switching */
+[data-gallery-panel][hidden] {
+    display: none !important;
+}
+
+.ex-dock-link.active {
+    color: var(--ex-blue);
+    background-color: var(--ex-peach);
+}
+
+.ex-dock-link.active::after {
+    transform: scaleX(1);
+}

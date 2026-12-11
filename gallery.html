@@ -69,26 +69,34 @@
             <nav class="ex-dock" aria-label="Gallery category navigation">
                 <div class="container">
                     <div class="ex-dock-inner">
-                        <a href="#gallery-mobile-lab" class="ex-dock-link">
+                        <!-- <a href="#gallery-mobile-lab" class="ex-dock-link"> -->
+                            <a href="#gallery-mobile-lab" class="ex-dock-link" data-gallery-tab="mobile-lab"></a>
                             <!-- <span class="ex-dock-num">01</span> -->
                             <span>Mobile Lab</span>
                         </a>
-                        <a href="#gallery-lab-test" class="ex-dock-link">
+                        <!-- <a href="#gallery-lab-test" class="ex-dock-link"> -->
+                            <a href="#gallery-lab-test" class="ex-dock-link" data-gallery-tab="material-testing"></a>
                             <!-- <span class="ex-dock-num">02</span> -->
                             <span>Material Testing</span>
                         </a>
-                        <a href="#gallery-soil-test" class="ex-dock-link">
+                        <!-- <a href="#gallery-soil-test" class="ex-dock-link"> -->
+                            <a href="#gallery-soil-test" class="ex-dock-link" data-gallery-tab="soil-testing"></a>
                             <!-- <span class="ex-dock-num">03</span> -->
                             <span>Soil Testing</span>
                         </a>
-                        <a href="#gallery-lab-photos" class="ex-dock-link">
+                        <!-- <a href="#gallery-lab-photos" class="ex-dock-link"> -->
+                            <a href="#gallery-lab-photos" class="ex-dock-link" data-gallery-tab="lab-photos"></a>
                             <!-- <span class="ex-dock-num">04</span> -->
                             <span>Lab Photos</span>
                         </a>
-                      <a href="#gallery-office-photos" class="ex-dock-link">
+                      <!-- <a href="#gallery-office-photos" class="ex-dock-link"> -->
+                        <a href="#gallery-office-photos" class="ex-dock-link" data-gallery-tab="office-photos"></a>
                             <!-- <span class="ex-dock-num">04</span> -->
                             <span>Office Photos</span>
                         </a>
+                        <a href="#gallery-ndt" class="ex-dock-link" data-gallery-tab="ndt">
+    <span>3rd Party Inspection</span>
+</a>
                    
                         
                     </div>
@@ -932,7 +940,7 @@
 </section>
 
 
-<!-- <div class="civil-ndt-grid">
+<div class="civil-ndt-grid" data-gallery-panel="ndt">
 <div class="container">
                              <header class="ex-act-header-flex">
                             <div class="ex-act-header-copy">
@@ -949,14 +957,14 @@
                 NDT inspection
                         </div>
                     </header>
-                        </div> -->
+                        </div> 
     <!-- Full-width landscape image -->
-    <!-- <div class="civil-ndt-item civil-ndt-landscape">
+    <div class="civil-ndt-item civil-ndt-landscape">
         <img src="images/ndt/ndt5.jpg" alt="NDT Project">
-    </div> -->
+    </div>
 
     <!-- 9 portrait images -->
-    <!-- <div class="civil-ndt-item civil-ndt-portrait">
+    <div class="civil-ndt-item civil-ndt-portrait">
         <img src="images/ndt/ndt1.jpg" alt="NDT Project">
     </div>
       <div class="civil-ndt-item civil-ndt-portrait">
@@ -985,7 +993,7 @@
         <img src="images/ndt/ndt10.jpg" alt="NDT Project">
     </div>
 
-</div> -->
+</div>
 
          
 
@@ -1811,7 +1819,45 @@
             <path d="M18 15l-6-6-6 6"/>
         </svg>
     </button>
+<script>
+(function () {
+    const tabs = document.querySelectorAll('.ex-dock-link[data-gallery-tab]');
+    const panels = document.querySelectorAll('[data-gallery-panel]');
 
+    function activateTab(tab) {
+        const selected = tab.dataset.galleryTab;
+
+        tabs.forEach(function (item) {
+            const isActive = item === tab;
+            item.classList.toggle('active', isActive);
+            item.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        });
+
+        panels.forEach(function (panel) {
+            panel.hidden = panel.dataset.galleryPanel !== selected;
+        });
+    }
+
+    document.addEventListener('click', function (event) {
+        const tab = event.target.closest('.ex-dock-link[data-gallery-tab]');
+
+        if (!tab) return;
+
+        event.preventDefault();
+        event.stopPropagation();
+        event.stopImmediatePropagation();
+
+        activateTab(tab);
+    }, true);
+
+    if (tabs.length > 0) {
+        activateTab(tabs[0]);
+    }
+})();
+</script>
+
+<script src="js/script.js" defer></script>
+</body>
     <script src="js/script.js" defer></script>
 </body>
 </html>
