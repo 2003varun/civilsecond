@@ -1026,7 +1026,7 @@ function initGalleryLightbox() {
     const itemById = new Map();
 
     allLightboxes.forEach((node) => {
-        const match = node.id.match(/^lb-(mobile|test|soil|lab|office)-\d+$/);
+        const match = node.id.match(/^lb-(mobile|test|soil|lab|office|thirdparty|ndt)-\d+$/);
 
         if (!match) return;
 
