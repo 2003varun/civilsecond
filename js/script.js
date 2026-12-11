@@ -581,12 +581,61 @@ function initGalleryTabs() {
 
     if (!tabPanels.length) return;
 
-    const firstTab = tabPanels[0].tab;
+    const galleryMain = document.getElementById('main-content');
+    const heroSection = document.getElementById('gallery-hero');
+    let activeTab = null;
+
+    function resetScrollInstant() {
+        if (window.scrollY > 0) {
+            window.scrollTo({ top: 0, behavior: 'auto' });
+        }
+    }
+
+    function showHero(updateHistory = false, restoreFocus = false) {
+        const previousTab = activeTab;
+        activeTab = null;
+
+        if (heroSection) {
+            heroSection.hidden = false;
+        }
+
+        tabPanels.forEach(entry => {
+            entry.panel.hidden = true;
+            entry.tab.classList.remove('is-active', 'active');
+            entry.tab.removeAttribute('aria-current');
+        });
+
+        if (galleryMain) {
+            galleryMain.classList.remove('has-active-tab');
+            galleryMain.classList.add('is-hero-view');
+        }
+        document.body.classList.remove('gallery-tab-active');
+
+        if (updateHistory && window.location.hash) {
+            history.pushState(
+                null,
+                '',
+                `${window.location.pathname}${window.location.search}`
+            );
+        }
+
+        resetScrollInstant();
+
+        if (restoreFocus && previousTab && typeof previousTab.focus === 'function') {
+            previousTab.focus({ preventScroll: true });
+        }
+    }
 
     function activateTab(tab, updateHistory = false) {
         const item = tabPanels.find(entry => entry.tab === tab);
 
         if (!item) return;
+
+        activeTab = tab;
+
+        if (heroSection) {
+            heroSection.hidden = true;
+        }
 
         tabPanels.forEach(entry => {
             const active = entry.tab === tab;
@@ -603,24 +652,56 @@ function initGalleryTabs() {
             }
         });
 
+        if (galleryMain) {
+            galleryMain.classList.remove('is-hero-view');
+            galleryMain.classList.add('has-active-tab');
+        }
+        document.body.classList.add('gallery-tab-active');
+
         const href = tab.getAttribute('href');
 
         if (updateHistory && window.location.hash !== href) {
             history.pushState(null, '', href);
         }
+
+        resetScrollInstant();
     }
 
     function activateFromHash() {
+        const { hash } = window.location;
         const tab = tabPanels.find(
-            entry => entry.tab.getAttribute('href') === window.location.hash
+            entry => entry.tab.getAttribute('href') === hash
         );
 
-        activateTab(tab ? tab.tab : firstTab);
+        if (tab) {
+            activateTab(tab.tab);
+            return;
+        }
+
+        showHero(false);
     }
 
-    // One central click handler for all gallery tabs.
+    // One central click handler for gallery tabs, close buttons, and header Gallery reset.
     document.addEventListener('click', event => {
         if (!(event.target instanceof Element)) return;
+
+        const closeBtn = event.target.closest('[data-gallery-close]');
+        if (closeBtn && activeTab) {
+            event.preventDefault();
+            event.stopPropagation();
+            showHero(true, true);
+            return;
+        }
+
+        const galleryNavLink = event.target.closest(
+            'a.nav-link[data-nav-page="gallery.html"]'
+        );
+        if (galleryNavLink && activeTab) {
+            event.preventDefault();
+            setMobileNavOpen(false);
+            showHero(true);
+            return;
+        }
 
         const clickedTab = event.target.closest(
             '.ex-dock-link[data-gallery-tab]'
@@ -640,13 +721,30 @@ function initGalleryTabs() {
         activateTab(clickedTab, true);
     }, true);
 
+    // Close active category on Escape only when no lightbox or modal is open.
+    document.addEventListener('keydown', event => {
+        if (event.key !== 'Escape' || !activeTab || event.defaultPrevented) {
+            return;
+        }
+
+        if (
+            document.body.classList.contains('modal-open') ||
+            document.querySelector('.ex-lightbox.is-open, .ex-lightbox:target, .modal.is-open')
+        ) {
+            return;
+        }
+
+        event.preventDefault();
+        showHero(true, true);
+    });
+
     // Support browser Back and Forward.
     window.addEventListener('popstate', activateFromHash);
 
     // Support direct URL hash changes.
     window.addEventListener('hashchange', activateFromHash);
 
-    // Initial category selection.
+    // Initial state: show hero when no category hash, or open matching category.
     activateFromHash();
 
     document.documentElement.dataset.galleryTabsInitialized = 'true';
@@ -1165,6 +1263,8 @@ function initCssGalleryLightboxKeyboard() {
        Initialize All Modules
        ---------------------------------------------------------------------- */
     async function init() {
+        initGalleryTabs();
+
         if (!sharedPartialsLoaded) {
             sharedPartialsLoaded = true;
             await Promise.all([
@@ -1187,7 +1287,6 @@ function initCssGalleryLightboxKeyboard() {
         initGalleryLightbox();
         initCssGalleryKeyboardNavigation();
         initCssGalleryLightboxKeyboard();
-        initGalleryTabs();
     }
 
     if (document.readyState === 'loading') {
