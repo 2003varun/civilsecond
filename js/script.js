@@ -442,6 +442,7 @@ inquiryTriggers: Array.from(document.querySelectorAll(
 
         anchorLinks.forEach((link) => {
             link.addEventListener('click', (event) => {
+                if (link.matches('.ex-dock-link[data-gallery-tab]')) return;
                 const rawHref = link.getAttribute('href');
                 if (!rawHref || rawHref === '#') return;
 
@@ -467,18 +468,31 @@ inquiryTriggers: Array.from(document.querySelectorAll(
             });
         });
 
-        window.addEventListener('hashchange', () => {
-            const { hash } = window.location;
-            if (!hash) return;
-            const targetEl = document.querySelector(hash);
-            if (targetEl && !targetEl.classList.contains('ex-lightbox')) {
-                scrollToSection(targetEl, true);
-            }
-        });
+window.addEventListener('hashchange', () => {
+    const { hash } = window.location;
+    if (!hash) return;
+
+    const targetEl = document.querySelector(hash);
+
+    if (
+        targetEl &&
+        !targetEl.classList.contains('ex-lightbox') &&
+        !document.querySelector(
+            `.ex-dock-link[data-gallery-tab][href="#${targetEl.id}"]`
+        )
+    ) {
+        scrollToSection(targetEl, true);
+    }
+});
 
         if (window.location.hash) {
             const initialTarget = document.querySelector(window.location.hash);
-            if (initialTarget) {
+            if (
+    initialTarget &&
+    !document.querySelector(
+        `.ex-dock-link[data-gallery-tab][href="#${initialTarget.id}"]`
+    )
+) {
                 requestAnimationFrame(() => scrollToSection(initialTarget, true));
                 window.addEventListener(
                     'load',
@@ -541,6 +555,104 @@ inquiryTriggers: Array.from(document.querySelectorAll(
         window.addEventListener('scroll', onScrollSpy, { passive: true });
         onScrollSpy();
     }
+
+   
+
+function initGalleryTabs() {
+    // Prevent duplicate initialization.
+    if (document.documentElement.dataset.galleryTabsInitialized === 'true') {
+        return;
+    }
+
+    const tabs = Array.from(
+        document.querySelectorAll('.ex-dock-link[data-gallery-tab]')
+    );
+
+    if (!tabs.length) return;
+
+    const tabPanels = tabs
+        .map(tab => ({
+            tab,
+            panel: document.getElementById(
+                tab.getAttribute('href')?.slice(1)
+            )
+        }))
+        .filter(item => item.panel?.classList.contains('ex-act'));
+
+    if (!tabPanels.length) return;
+
+    const firstTab = tabPanels[0].tab;
+
+    function activateTab(tab, updateHistory = false) {
+        const item = tabPanels.find(entry => entry.tab === tab);
+
+        if (!item) return;
+
+        tabPanels.forEach(entry => {
+            const active = entry.tab === tab;
+
+            entry.panel.hidden = !active;
+
+            entry.tab.classList.toggle('is-active', active);
+            entry.tab.classList.toggle('active', active);
+
+            if (active) {
+                entry.tab.setAttribute('aria-current', 'location');
+            } else {
+                entry.tab.removeAttribute('aria-current');
+            }
+        });
+
+        const href = tab.getAttribute('href');
+
+        if (updateHistory && window.location.hash !== href) {
+            history.pushState(null, '', href);
+        }
+    }
+
+    function activateFromHash() {
+        const tab = tabPanels.find(
+            entry => entry.tab.getAttribute('href') === window.location.hash
+        );
+
+        activateTab(tab ? tab.tab : firstTab);
+    }
+
+    // One central click handler for all gallery tabs.
+    document.addEventListener('click', event => {
+        if (!(event.target instanceof Element)) return;
+
+        const clickedTab = event.target.closest(
+            '.ex-dock-link[data-gallery-tab]'
+        );
+
+        if (!clickedTab) return;
+
+        const item = tabPanels.find(
+            entry => entry.tab === clickedTab
+        );
+
+        if (!item) return;
+
+        event.preventDefault();
+        event.stopPropagation();
+
+        activateTab(clickedTab, true);
+    }, true);
+
+    // Support browser Back and Forward.
+    window.addEventListener('popstate', activateFromHash);
+
+    // Support direct URL hash changes.
+    window.addEventListener('hashchange', activateFromHash);
+
+    // Initial category selection.
+    activateFromHash();
+
+    document.documentElement.dataset.galleryTabsInitialized = 'true';
+}
+
+
 
     /* ----------------------------------------------------------------------
        5. Subtle Scroll-Reveal Animations
@@ -928,6 +1040,7 @@ function initGalleryLightbox() {
         '.ex-plate-link[href^="#lb-"]'
     ).forEach((link) => {
         link.addEventListener('click', (event) => {
+            if (link.matches('.ex-dock-link[data-gallery-tab]')) return;
             event.preventDefault();
             event.stopPropagation();
 
@@ -1074,6 +1187,7 @@ function initCssGalleryLightboxKeyboard() {
         initGalleryLightbox();
         initCssGalleryKeyboardNavigation();
         initCssGalleryLightboxKeyboard();
+        initGalleryTabs();
     }
 
     if (document.readyState === 'loading') {

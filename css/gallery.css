@@ -2036,6 +2036,12 @@
     margin: 0 auto;
 }
 
+/* .ndt-card.landscape img {
+    height: 400px;
+    width: 100%;
+    object-fit: cover;
+} */
+
 #gallery-ndt .ndt-card:hover {
     transform: translateY(-4px);
     border-bottom-color: #004C8F;
